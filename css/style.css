@@ -143,3 +143,22 @@
 @media(max-width:760px){.rank-perks{font-size:16px}.rank-price{font-size:21px}}
 .rank-card{padding-top:54px}
 .rank-poster{position:relative;display:block;width:100%;aspect-ratio:1/1;object-fit:cover;margin:0 0 18px;border:1px solid color-mix(in srgb,var(--rank-color),transparent 45%);box-shadow:0 0 24px color-mix(in srgb,var(--rank-color),transparent 90%)}
+
+/* Official OAKSMP Discord entry points */
+.discord-nav-link{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #5865f255;background:#5865f214;color:#dfe2ff;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.discord-nav-link img{width:18px;height:18px}
+.discord-nav-link:hover{background:#5865f244;border-color:#7983ff;transform:translateY(-2px);box-shadow:0 0 18px #5865f244}
+.footer-discord{display:inline-flex;align-items:center;gap:7px}
+.footer-discord img{width:16px;height:16px;filter:brightness(0) saturate(100%) invert(61%) sepia(32%) saturate(5840%) hue-rotate(210deg) brightness(99%) contrast(94%)}
+.footer-discord:hover img{filter:brightness(0) invert(1)}
+.discord-community-card{position:relative;max-width:780px;padding:34px;border:1px solid #5865f255;background:linear-gradient(145deg,#101713f2,#101713e8 62%,#25244bd9);box-shadow:0 20px 70px #0007,0 0 42px #5865f21a;transition:transform .25s,border-color .25s,box-shadow .25s}
+.discord-community-card:hover{transform:translateY(-4px);border-color:#7882ff;box-shadow:0 24px 75px #0008,0 0 40px #5865f233}
+.discord-community-card .kicker{color:#aab1ff}
+.discord-community-card .title{margin:18px 0 12px;font-size:clamp(42px,5vw,64px);line-height:.98}
+.discord-community-card .title em{color:#aeb5ff}
+.discord-community-card .lead{max-width:610px;margin:0;color:#c4cec7;font-size:15px}
+.discord-community-card .discord-mark{width:58px;height:58px;background:#5865f2;box-shadow:0 0 26px #5865f255}
+.discord-community-card .discord-mark img{width:32px;height:32px;filter:brightness(0) invert(1)}
+.discord-join{margin-top:22px}
+@media(max-width:760px){.nav-links{gap:12px}.discord-nav-link{width:32px;height:32px}.discord-community-card{padding:24px 20px}.discord-community-card .lead{font-size:14px}}
+@media(max-width:400px){.nav-links .discord-nav-link{align-self:center}.discord-community-card .title{font-size:40px}}
