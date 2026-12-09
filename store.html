@@ -1,117 +1,875 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b100d">
-  <meta name="description" content="Inspect the OAKSMP survival kits in the interactive armoury. Four fixed loadouts, with every item and price shown up front.">
-  <title>The Armoury | OAKSMP</title><link rel="icon" type="image/png" href="assets/images/OAKSMP_Logo_Transparent.png">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/store.css">
-</head>
-<body class="armoury-page">
-  <header class="site-header"><div class="shell nav">
-    <a class="brand" href="index.html" aria-label="OAKSMP home"><img src="assets/images/OAKSMP_Logo_Transparent.png" alt="OAKSMP"></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="store.html" aria-current="page">Store</a><a href="leaderboard.html">Leaderboard</a><a href="rules.html">Rules</a><a href="vote.html">Vote</a><a href="contact.html">Community</a><a class="discord-nav-link" href="https://discord.gg/8jEHHcKKaG" target="_blank" rel="noopener noreferrer" aria-label="Join OAKSMP on Discord"><img src="https://cdn.simpleicons.org/discord/5865F2" alt=""></a><a class="nav-cta" href="store.html">Explore store <span aria-hidden="true">↗</span></a></nav>
-  </div></header>
-
-  <main class="store-page armoury-page-main" data-skin="enchanted">
-    <section class="armory-intro" aria-labelledby="armory-title">
-      <div class="armory-intro-main"><span class="armory-kicker"><i data-lucide="shield"></i> THE ARMORY / 01–04</span>
-        <h1 id="armory-title">Choose your <em>loadout.</em></h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b100d" />
+    <meta
+      name="description"
+      content="Explore the OAKSMP Java + Bedrock Survival SMP store. Four fixed loadouts, with every item and price shown up front."
+    />
+    <meta property="og:title" content="The Armoury | OAKSMP" />
+    <meta
+      property="og:description"
+      content="Explore the OAKSMP Java + Bedrock Survival SMP store. Four fixed loadouts, with every item and price shown up front."
+    />
+    <meta property="og:site_name" content="OAKSMP" />
+    <meta property="og:type" content="website" />
+    <title>The Armoury | OAKSMP</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/images/OAKSMP_Logo_Transparent.png"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/store.css" />
+    <link rel="stylesheet" href="css/motion.css?v=10" />
+    <noscript
+      ><style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="armoury-page">
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="OAKSMP home"
+          ><img src="assets/images/OAKSMP_Logo_Transparent.png" alt="OAKSMP"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a
+          ><a href="store.html" aria-current="page">Store</a
+          ><a href="vote.html">Vote</a><a href="contact.html">Community</a
+          ><a
+            class="discord-nav-link"
+            href="https://discord.gg/8jEHHcKKaG"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Join OAKSMP on Discord"
+            ><img src="https://cdn.simpleicons.org/discord/5865F2" alt="" /></a
+          ><a class="nav-cta" href="store.html"
+            >Explore store <span aria-hidden="true">↗</span></a
+          >
+        </nav>
       </div>
-      <div class="armory-intro-side"><p>Select a kit to inspect every slot, the exact quantities and the one-time price. The contents are fixed — the only choice is how you want to start.</p>
-        <div class="armory-facts" aria-label="Store information"><span><b>04</b> KITS</span><span><b>—</b> NO RANDOM ROLLS</span><span><b>INR</b> ONE-TIME</span><span><b>JAVA</b> EDITION</span></div>
-      </div>
-    </section>
+    </header>
 
-
-    <section class="armory-layout" id="kits" aria-label="Select and inspect a kit">
-      <aside class="kit-selector" aria-label="Available kits">
-        <div class="panel-heading"><span>SELECT LOADOUT</span><span>01—04</span></div>
-        <div class="kit-selector-list" role="tablist" aria-orientation="vertical" aria-label="Kit loadouts">
-          <button class="kit-choice" type="button" role="tab" id="kit-tab-1" aria-selected="false" aria-controls="kit-details" tabindex="-1" data-kit-select="diamond">
-            <span class="choice-rank">01</span><span class="choice-thumbnail" data-kit-icon="diamond" aria-hidden="true"><img src="assets/images/armory-diamond.webp" alt="" loading="lazy"></span><span class="choice-info"><strong>Diamond Kit</strong><small>₹49 · STARTER</small></span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
-          </button>
-          <button class="kit-choice is-active" type="button" role="tab" id="kit-tab-2" aria-selected="true" aria-controls="kit-details" tabindex="0" data-kit-select="enchanted">
-            <span class="choice-rank">02</span><span class="choice-thumbnail" data-kit-icon="enchanted" aria-hidden="true"><img src="assets/images/armory-enchanted-diamond.webp" alt="" loading="lazy"></span><span class="choice-info"><strong>Enchanted Diamond Kit</strong><small>₹98 · ENCHANTED</small></span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
-          </button>
-          <button class="kit-choice" type="button" role="tab" id="kit-tab-3" aria-selected="false" aria-controls="kit-details" tabindex="-1" data-kit-select="netherite">
-            <span class="choice-rank">03</span><span class="choice-thumbnail" data-kit-icon="netherite" aria-hidden="true"><img src="assets/images/armory-netherite.webp" alt="" loading="lazy"></span><span class="choice-info"><strong>Netherite Kit</strong><small>₹169 · NETHERITE</small></span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
-          </button>
-          <button class="kit-choice" type="button" role="tab" id="kit-tab-4" aria-selected="false" aria-controls="kit-details" tabindex="-1" data-kit-select="ultimate">
-            <span class="choice-rank">04</span><span class="choice-thumbnail" data-kit-icon="ultimate" aria-hidden="true"><img src="assets/images/armory-ultimate-netherite.webp" alt="" loading="lazy"></span><span class="choice-info"><strong>Ultimate Netherite Kit</strong><small>₹198 · COMPLETE</small></span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
-          </button>
+    <main class="store-page armoury-page-main" data-skin="enchanted">
+      <section class="armory-intro" aria-labelledby="armory-title">
+        <div class="armory-intro-main">
+          <span class="armory-kicker"
+            ><i data-lucide="shield"></i> THE ARMORY / 01–04</span
+          >
+          <h1 id="armory-title">Choose your <em>loadout.</em></h1>
         </div>
-        <div class="selector-foot"><span class="status-pip"></span> FIXED INVENTORY <span>·</span> NO RANDOM ROLLS</div>
-      </aside>
-
-      <section class="kit-showcase" aria-label="3D kit showcase">
-        <div class="showcase-topline"><span class="showcase-tier" data-showcase-tier>TIER 02</span><span class="showcase-category" data-showcase-category>MOST POPULAR</span></div>
-        <div class="showcase-glow"></div>
-        <div class="showcase-rings" aria-hidden="true"><span></span><span></span><span></span></div>
-        <img class="showcase-artwork" data-showcase-art src="assets/images/armory-enchanted-diamond.webp" alt="Enchanted Diamond armor and tools" fetchpriority="high" decoding="async">
-        <canvas class="showcase-canvas" aria-hidden="true"></canvas>
-        <div class="showcase-caption"><div class="showcase-price-card"><small>PRICE</small><strong data-showcase-price>₹98</strong><span>ONE-TIME · INR</span></div><span class="showcase-ghost-tier" data-showcase-name aria-hidden="true">02</span></div>
-        <span class="showcase-crosshair" aria-hidden="true">+</span>
-        <span class="showcase-loading" aria-live="polite">PREPARING ARMOURY</span>
+        <div class="armory-intro-side">
+          <p>
+            Select a kit to inspect every slot, the exact quantities and the
+            one-time price. The contents are fixed — the only choice is how you
+            want to start.
+          </p>
+          <div class="armory-facts" aria-label="Store information">
+            <span><b>04</b> KITS</span><span><b>—</b> NO RANDOM ROLLS</span
+            ><span><b>INR</b> ONE-TIME</span
+            ><span><b>JAVA + BEDROCK</b> EDITION</span>
+          </div>
+        </div>
       </section>
 
-      <section class="kit-details" id="kit-details" role="tabpanel" aria-labelledby="kit-tab-2" tabindex="0">
-        <div class="detail-meta"><span data-detail-tier>TIER 02 / FIXED LOADOUT</span><span class="fixed-label"><i data-lucide="lock-keyhole" aria-hidden="true"></i> FIXED LOADOUT</span></div>
-        <div class="inventory-status"><span class="status-pip"></span> INVENTORY READY</div>
-        <h2 data-detail-name>Enchanted Diamond Kit</h2>
-        <p class="kit-description" data-detail-description>Enchanted diamond gear for players ready to push deeper.</p>
-        <div class="price-line"><strong data-detail-price>₹98</strong><span>INR <b>·</b> ONE-TIME</span></div>
-        <div class="inventory-heading"><h3>INSIDE THE KIT</h3><span data-inventory-count>04 SLOTS</span></div>
-        <div class="kit-inventory" data-kit-inventory role="list" aria-label="Selected kit inventory"></div>
-        <div class="detail-actions"><button class="buy-kit-button" type="button" data-buy-kit>BUY KIT <i data-lucide="arrow-right" aria-hidden="true"></i></button><button class="preview-kit-button" type="button" data-preview-kit><i data-lucide="layout-grid" aria-hidden="true"></i> PREVIEW CONTENTS</button></div>
-        <p class="payment-note"><i data-lucide="shield-check" aria-hidden="true"></i> Preview store. Checkout and delivery are not connected yet.</p>
+      <section
+        class="armory-layout"
+        id="kits"
+        aria-label="Select and inspect a kit"
+      >
+        <aside class="kit-selector" aria-label="Available kits">
+          <div class="panel-heading">
+            <span>SELECT LOADOUT</span><span>01—04</span>
+          </div>
+          <div
+            class="kit-selector-list"
+            role="tablist"
+            aria-orientation="vertical"
+            aria-label="Kit loadouts"
+          >
+            <button
+              class="kit-choice"
+              type="button"
+              role="tab"
+              id="kit-tab-1"
+              aria-selected="false"
+              aria-controls="kit-details"
+              tabindex="-1"
+              data-kit-select="diamond"
+            >
+              <span class="choice-rank">01</span
+              ><span
+                class="choice-thumbnail"
+                data-kit-icon="diamond"
+                aria-hidden="true"
+                ><img
+                  src="assets/images/armory-diamond.webp"
+                  alt=""
+                  loading="lazy" /></span
+              ><span class="choice-info"
+                ><strong>Diamond Kit</strong><small>₹38 · STARTER</small></span
+              ><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+            <button
+              class="kit-choice is-active"
+              type="button"
+              role="tab"
+              id="kit-tab-2"
+              aria-selected="true"
+              aria-controls="kit-details"
+              tabindex="0"
+              data-kit-select="enchanted"
+            >
+              <span class="choice-rank">02</span
+              ><span
+                class="choice-thumbnail"
+                data-kit-icon="enchanted"
+                aria-hidden="true"
+                ><img
+                  src="assets/images/armory-enchanted-diamond.webp"
+                  alt=""
+                  loading="lazy" /></span
+              ><span class="choice-info"
+                ><strong>Enchanted Diamond Kit</strong
+                ><small>₹78 · ENCHANTED</small></span
+              ><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+            <button
+              class="kit-choice"
+              type="button"
+              role="tab"
+              id="kit-tab-3"
+              aria-selected="false"
+              aria-controls="kit-details"
+              tabindex="-1"
+              data-kit-select="netherite"
+            >
+              <span class="choice-rank">03</span
+              ><span
+                class="choice-thumbnail"
+                data-kit-icon="netherite"
+                aria-hidden="true"
+                ><img
+                  src="assets/images/armory-netherite.webp"
+                  alt=""
+                  loading="lazy" /></span
+              ><span class="choice-info"
+                ><strong>Netherite Kit</strong
+                ><small>₹148 · NETHERITE</small></span
+              ><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+            <button
+              class="kit-choice"
+              type="button"
+              role="tab"
+              id="kit-tab-4"
+              aria-selected="false"
+              aria-controls="kit-details"
+              tabindex="-1"
+              data-kit-select="ultimate"
+            >
+              <span class="choice-rank">04</span
+              ><span
+                class="choice-thumbnail"
+                data-kit-icon="ultimate"
+                aria-hidden="true"
+                ><img
+                  src="assets/images/armory-ultimate-netherite.webp"
+                  alt=""
+                  loading="lazy" /></span
+              ><span class="choice-info"
+                ><strong>Enchanted Netherite Kit</strong
+                ><small>₹168 · ENCHANTED NETHERITE</small></span
+              ><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="selector-foot">
+            <span class="status-pip"></span> FIXED INVENTORY <span>·</span> NO
+            RANDOM ROLLS
+          </div>
+        </aside>
+
+        <section class="kit-showcase" aria-label="3D kit showcase">
+          <div class="showcase-topline">
+            <span class="showcase-tier" data-showcase-tier>TIER 02</span
+            ><span class="showcase-category" data-showcase-category
+              >MOST POPULAR</span
+            >
+          </div>
+          <div class="showcase-glow"></div>
+          <div class="showcase-rings" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <img
+            class="showcase-artwork"
+            data-showcase-art
+            src="assets/images/armory-enchanted-diamond.webp"
+            alt="Enchanted Diamond armor and tools"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <canvas class="showcase-canvas" aria-hidden="true"></canvas>
+          <div class="showcase-caption">
+            <div class="showcase-price-card">
+              <small>PRICE</small><strong data-showcase-price>₹78</strong
+              ><span>ONE-TIME · INR</span>
+            </div>
+            <span
+              class="showcase-ghost-tier"
+              data-showcase-name
+              aria-hidden="true"
+              >02</span
+            >
+          </div>
+          <span class="showcase-crosshair" aria-hidden="true">+</span>
+          <span class="showcase-loading" aria-live="polite"
+            >PREPARING ARMOURY</span
+          >
+        </section>
+
+        <section
+          class="kit-details"
+          id="kit-details"
+          role="tabpanel"
+          aria-labelledby="kit-tab-2"
+          tabindex="0"
+        >
+          <div class="detail-meta">
+            <span data-detail-tier>TIER 02 / FIXED LOADOUT</span
+            ><span class="fixed-label"
+              ><i data-lucide="lock-keyhole" aria-hidden="true"></i> FIXED
+              LOADOUT</span
+            >
+          </div>
+          <div class="inventory-status">
+            <span class="status-pip"></span> INVENTORY READY
+          </div>
+          <h2 data-detail-name>Enchanted Diamond Kit</h2>
+          <p class="kit-description" data-detail-description>
+            Enchanted diamond gear for players ready to push deeper.
+          </p>
+          <div class="price-line">
+            <strong data-detail-price>₹78</strong
+            ><span>INR <b>·</b> ONE-TIME</span>
+          </div>
+          <div class="inventory-heading">
+            <h3>INSIDE THE KIT</h3>
+            <span data-inventory-count>04 SLOTS</span>
+          </div>
+          <div
+            class="kit-inventory"
+            data-kit-inventory
+            role="group"
+            aria-label="Selected kit inventory"
+          ></div>
+          <div class="detail-actions">
+            <button
+              class="buy-kit-button"
+              type="button"
+              data-buy-kit
+              aria-label="Buy the selected kit"
+            >
+              <span class="buy-label-desktop">BUY NOW</span
+              ><span class="buy-label-mobile">BUY NOW</span
+              ><i data-lucide="arrow-right" aria-hidden="true"></i></button
+            ><button class="preview-kit-button" type="button" data-preview-kit>
+              <i data-lucide="layout-grid" aria-hidden="true"></i> PREVIEW
+              CONTENTS
+            </button>
+          </div>
+          <p class="payment-note">
+            <i data-lucide="shield-check" aria-hidden="true"></i> QR checkout
+            and Discord proof are available. Manual verification and delivery
+            are required.
+          </p>
+        </section>
       </section>
-    </section>
 
-    <section class="tool-shop" id="tools" aria-labelledby="tool-shop-title">
-      <div class="tool-shop-heading"><div><span class="armory-kicker"><i data-lucide="pickaxe" aria-hidden="true"></i> THE ARMORY / TOOLS</span><h2 id="tool-shop-title">Enchanted <em>netherite tools.</em></h2><p>Choose an individual tool for your next expedition. Every item is fully enchanted.</p></div><span class="tool-shop-count">09 ITEMS <b>·</b> ₹50 EACH</span></div>
-      <div class="tool-shop-grid">
-        <article class="tool-product"><span class="tool-product-index">01</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-netherite-sword.png" alt="Enchanted Netherite Sword" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span><h3>Netherite Sword</h3><p>Fully enchanted netherite sword</p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Netherite Sword">Buy tool <span>↗</span></button></div></article>
-        <article class="tool-product"><span class="tool-product-index">02</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-netherite-pickaxe.png" alt="Enchanted Netherite Pickaxe" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span><h3>Netherite Pickaxe</h3><p>Fully enchanted netherite pickaxe</p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Netherite Pickaxe">Buy tool <span>↗</span></button></div></article>
-        <article class="tool-product"><span class="tool-product-index">03</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-netherite-axe.png" alt="Enchanted Netherite Axe" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span><h3>Netherite Axe</h3><p>Fully enchanted netherite axe</p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Netherite Axe">Buy tool <span>↗</span></button></div></article>
-        <article class="tool-product"><span class="tool-product-index">04</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-netherite-shovel.png" alt="Enchanted Netherite Shovel" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span><h3>Netherite Shovel</h3><p>Fully enchanted netherite shovel</p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Netherite Shovel">Buy tool <span>↗</span></button></div></article>
-        <article class="tool-product"><span class="tool-product-index">05</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-netherite-hoe.png" alt="Enchanted Netherite Hoe" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span><h3>Netherite Hoe</h3><p>Fully enchanted netherite hoe</p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Netherite Hoe">Buy tool <span>↗</span></button></div></article>
-        <article class="tool-product tool-product-bow"><span class="tool-product-index">06</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-bow-64-arrows.png" alt="Enchanted Bow with 64 Arrows" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · RANGED</span><h3>Enchanted Bow</h3><p>Fully enchanted bow <span class="arrow-quantity">+ 64 arrows</span></p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Enchanted Bow with 64 Arrows">Buy tool <span>↗</span></button></div></article>
+      <section class="tool-shop" id="tools" aria-labelledby="tool-shop-title">
+        <div class="tool-shop-heading">
+          <div>
+            <span class="armory-kicker"
+              ><i data-lucide="pickaxe" aria-hidden="true"></i> THE ARMORY /
+              TOOLS</span
+            >
+            <h2 id="tool-shop-title">Enchanted <em>netherite tools.</em></h2>
+            <p>
+              Choose an individual tool for your next expedition. Every item is
+              fully enchanted.
+            </p>
+          </div>
+          <span class="tool-shop-count">09 ITEMS <b>·</b> ₹38–₹78</span>
+        </div>
+        <div class="tool-shop-grid">
+          <article class="tool-product">
+            <span class="tool-product-index">01</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-netherite-sword.png"
+                alt="Enchanted Netherite Sword"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span>
+            <h3>Netherite Sword</h3>
+            <p>Fully enchanted netherite sword</p>
+            <div class="tool-product-bottom">
+              <strong>₹48</strong
+              ><button
+                type="button"
+                data-buy-tool="Netherite Sword"
+                data-product-id="netherite-sword"
+                data-tool-price="48"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
+          <article class="tool-product">
+            <span class="tool-product-index">02</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-netherite-pickaxe.png"
+                alt="Enchanted Netherite Pickaxe"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span>
+            <h3>Netherite Pickaxe</h3>
+            <p>Fully enchanted netherite pickaxe</p>
+            <div class="tool-product-bottom">
+              <strong>₹38</strong
+              ><button
+                type="button"
+                data-buy-tool="Netherite Pickaxe"
+                data-product-id="netherite-pickaxe"
+                data-tool-price="38"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
+          <article class="tool-product">
+            <span class="tool-product-index">03</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-netherite-axe.png"
+                alt="Enchanted Netherite Axe"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span>
+            <h3>Netherite Axe</h3>
+            <p>Fully enchanted netherite axe</p>
+            <div class="tool-product-bottom">
+              <strong>₹48</strong
+              ><button
+                type="button"
+                data-buy-tool="Netherite Axe"
+                data-product-id="netherite-axe"
+                data-tool-price="48"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
+          <article class="tool-product">
+            <span class="tool-product-index">04</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-netherite-shovel.png"
+                alt="Enchanted Netherite Shovel"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span>
+            <h3>Netherite Shovel</h3>
+            <p>Fully enchanted netherite shovel</p>
+            <div class="tool-product-bottom">
+              <strong>₹38</strong
+              ><button
+                type="button"
+                data-buy-tool="Netherite Shovel"
+                data-product-id="netherite-shovel"
+                data-tool-price="38"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
+          <article class="tool-product">
+            <span class="tool-product-index">05</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-netherite-hoe.png"
+                alt="Enchanted Netherite Hoe"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span>
+            <h3>Netherite Hoe</h3>
+            <p>Fully enchanted netherite hoe</p>
+            <div class="tool-product-bottom">
+              <strong>₹38</strong
+              ><button
+                type="button"
+                data-buy-tool="Netherite Hoe"
+                data-product-id="netherite-hoe"
+                data-tool-price="38"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
+          <article class="tool-product tool-product-bow">
+            <span class="tool-product-index">06</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-bow-64-arrows.png"
+                alt="Enchanted Bow with 64 Arrows"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · RANGED</span>
+            <h3>Enchanted Bow</h3>
+            <p>
+              Fully enchanted bow
+              <span class="arrow-quantity">+ 64 arrows</span>
+            </p>
+            <div class="tool-product-bottom">
+              <strong>₹48</strong
+              ><button
+                type="button"
+                data-buy-tool="Enchanted Bow with 64 Arrows"
+                data-product-id="enchanted-bow"
+                data-tool-price="48"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
 
-        <article class="tool-product"><span class="tool-product-index">07</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-trident.png" alt="Fully Enchanted Trident" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · WEAPON</span><h3>Trident</h3><p>Fully Enchanted Trident</p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Fully Enchanted Trident">Buy weapon <span>↗</span></button></div></article>
-        <article class="tool-product"><span class="tool-product-index">08</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-mace.png" alt="Fully Enchanted Mace" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · WEAPON</span><h3>Mace</h3><p>Fully Enchanted Mace</p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Fully Enchanted Mace">Buy weapon <span>↗</span></button></div></article>
-        <article class="tool-product"><span class="tool-product-index">09</span><span class="tool-product-icon"><img src="assets/images/tools/enchanted-netherite-spear.png" alt="Fully Enchanted Netherite Spear" loading="lazy" decoding="async"></span><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span><h3>Netherite Spear</h3><p>Fully Enchanted Netherite Spear</p><div class="tool-product-bottom"><strong>₹50</strong><button type="button" data-buy-tool="Fully Enchanted Netherite Spear">Buy weapon <span>↗</span></button></div></article>
+          <article class="tool-product">
+            <span class="tool-product-index">07</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-trident.png"
+                alt="Fully Enchanted Trident"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · WEAPON</span>
+            <h3>Trident</h3>
+            <p>Fully Enchanted Trident</p>
+            <div class="tool-product-bottom">
+              <strong>₹69</strong
+              ><button
+                type="button"
+                data-buy-tool="Fully Enchanted Trident"
+                data-product-id="trident"
+                data-tool-price="69"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
+          <article class="tool-product">
+            <span class="tool-product-index">08</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-mace.png"
+                alt="Fully Enchanted Mace"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · WEAPON</span>
+            <h3>Mace</h3>
+            <p>Fully Enchanted Mace</p>
+            <div class="tool-product-bottom">
+              <strong>₹78</strong
+              ><button
+                type="button"
+                data-buy-tool="Fully Enchanted Mace"
+                data-product-id="mace"
+                data-tool-price="78"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
+          <article class="tool-product">
+            <span class="tool-product-index">09</span
+            ><span class="tool-product-icon"
+              ><img
+                src="assets/images/tools/enchanted-netherite-spear.png"
+                alt="Fully Enchanted Netherite Spear"
+                loading="lazy"
+                decoding="async" /></span
+            ><span class="tool-product-type">FULLY ENCHANTED · NETHERITE</span>
+            <h3>Netherite Spear</h3>
+            <p>Fully Enchanted Netherite Spear</p>
+            <div class="tool-product-bottom">
+              <strong>₹69</strong
+              ><button
+                type="button"
+                data-buy-tool="Fully Enchanted Netherite Spear"
+                data-product-id="netherite-spear"
+                data-tool-price="69"
+              >
+                BUY NOW <span>↗</span>
+              </button>
+            </div>
+          </article>
+        </div>
+        <p class="tool-shop-note">
+          <i data-lucide="shield-check" aria-hidden="true"></i> QR checkout and
+          item delivery require manual verification.
+        </p>
+      </section>
+
+      <section
+        class="premium-ranks"
+        id="ranks"
+        aria-labelledby="premium-ranks-title"
+      >
+        <div class="ranks-intro">
+          <div>
+            <span class="armory-kicker">OAKSMP / PREMIUM RANKS</span>
+            <h2 id="premium-ranks-title">CHOOSE YOUR <em>STATUS.</em></h2>
+            <p>
+              Go beyond survival. Unlock exclusive privileges, powerful loadouts
+              and build your legacy in the OAKSMP world.
+            </p>
+          </div>
+          <div class="rank-facts">
+            <span>03 PREMIUM RANKS</span><span>JAVA + BEDROCK EDITION</span
+            ><span>EXCLUSIVE BENEFITS</span><span>ONE-TIME PRICE</span>
+          </div>
+        </div>
+        <div class="premium-rank-grid" data-rank-grid></div>
+        <section
+          class="rank-comparison"
+          aria-labelledby="rank-comparison-title"
+        >
+          <div class="comparison-heading">
+            <span class="armory-kicker">THE FULL PICTURE</span>
+            <h3 id="rank-comparison-title">
+              COMPARE YOUR <em>PRIVILEGES.</em>
+            </h3>
+          </div>
+          <div class="comparison-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Privilege</th>
+                  <th scope="col" class="phantom-col">Phantom</th>
+                  <th scope="col" class="guardian-col">Guardian</th>
+                  <th scope="col" class="overlord-col">Overlord</th>
+                </tr>
+              </thead>
+              <tbody data-rank-comparison></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="rank-crossplay-note">
+          <span aria-hidden="true">◇</span> Java + Bedrock crossplay · Rank
+          delivery identity is collected separately for each edition.
+        </p>
+      </section>
+    </main>
+
+    <dialog
+      class="armory-modal"
+      aria-labelledby="preview-title"
+      aria-describedby="preview-subtitle"
+    >
+      <div class="modal-frame">
+        <header class="modal-bar">
+          <div>
+            <span class="armory-kicker"
+              ><i data-lucide="package-check"></i> LOADOUT PREVIEW</span
+            >
+            <h2 id="preview-title" data-preview-title>
+              Enchanted Netherite Kit
+            </h2>
+            <p id="preview-subtitle">
+              <span data-preview-price>₹168</span
+              ><span> · FIXED INVENTORY</span>
+            </p>
+          </div>
+          <button
+            class="modal-dismiss"
+            type="button"
+            aria-label="Close inventory preview"
+            data-close-preview
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </header>
+        <div
+          class="inventory-modal-grid"
+          data-preview-inventory
+          role="group"
+          aria-label="Full kit contents"
+        ></div>
+        <footer class="modal-bottom">
+          <span
+            ><span class="status-pip"></span
+            ><span data-preview-summary>00 SLOTS · 00 CATEGORIES</span></span
+          ><span>FIXED LOADOUT · ACTUAL QUANTITIES</span>
+        </footer>
       </div>
-      <p class="tool-shop-note"><i data-lucide="shield-check" aria-hidden="true"></i> Checkout and item delivery are not connected yet.</p>
-    </section>
+    </dialog>
 
-    <section class="premium-ranks" id="ranks" aria-labelledby="premium-ranks-title">
-      <div class="ranks-intro"><div><span class="armory-kicker">OAKSMP / PREMIUM RANKS</span><h2 id="premium-ranks-title">CHOOSE YOUR <em>STATUS.</em></h2><p>Go beyond survival. Unlock exclusive privileges, powerful loadouts and build your legacy in the OAKSMP world.</p></div><div class="rank-facts"><span>03 PREMIUM RANKS</span><span>JAVA + BEDROCK</span><span>EXCLUSIVE BENEFITS</span><span>ONE-TIME PRICE</span></div></div>
-      <div class="premium-rank-grid" data-rank-grid></div>
-      <section class="rank-comparison" aria-labelledby="rank-comparison-title"><div class="comparison-heading"><span class="armory-kicker">THE FULL PICTURE</span><h3 id="rank-comparison-title">COMPARE YOUR <em>PRIVILEGES.</em></h3></div><div class="comparison-scroll"><table><thead><tr><th scope="col">Privilege</th><th scope="col" class="phantom-col">Phantom</th><th scope="col" class="guardian-col">Guardian</th><th scope="col" class="overlord-col">Overlord</th></tr></thead><tbody data-rank-comparison></tbody></table></div></section>
-      <p class="rank-crossplay-note"><span aria-hidden="true">◇</span> Java + Bedrock crossplay · Rank delivery identity is collected separately for each edition.</p>
-    </section>
-  </main>
+    <dialog class="rank-detail-dialog" aria-labelledby="rank-detail-title">
+      <button
+        type="button"
+        class="rank-dialog-close"
+        data-close-rank
+        aria-label="Close rank details"
+      >
+        ×
+      </button>
+      <div class="rank-detail-content" data-rank-detail-content></div>
+    </dialog>
+    <dialog
+      class="purchase-dialog"
+      aria-labelledby="purchase-title"
+      data-purchase-dialog
+    >
+      <div class="purchase-shell">
+        <button
+          type="button"
+          class="purchase-close"
+          data-close-purchase
+          aria-label="Close purchase window"
+        >
+          ×
+        </button>
+        <header class="purchase-header">
+          <span class="armory-kicker">OAKSMP / SECURE MANUAL CHECKOUT</span
+          ><span class="purchase-status">MANUAL VERIFICATION REQUIRED</span>
+          <h2 id="purchase-title">Complete your purchase</h2>
+          <p>
+            Pay with the product-specific QR code, then send your proof through
+            Discord.
+          </p>
+        </header>
+        <form class="purchase-form" data-purchase-form novalidate>
+          <div class="purchase-grid">
+            <div class="purchase-payment-column">
+              <section
+                class="purchase-product-card"
+                aria-label="Selected product"
+              >
+                <img data-purchase-product-image alt="" decoding="async" />
+                <div>
+                  <span data-purchase-category></span>
+                  <h3 data-purchase-name></h3>
+                  <strong data-purchase-price></strong>
+                </div>
+              </section>
+              <section
+                class="purchase-qr-panel"
+                aria-labelledby="purchase-qr-title"
+              >
+                <div class="purchase-qr-heading">
+                  <div>
+                    <div class="purchase-qr-payment-label">
+                      <span class="upi-mark" aria-hidden="true">UPI</span
+                      ><span class="purchase-section-label">UPI PAYMENT</span>
+                    </div>
+                    <h3 id="purchase-qr-title">SCAN TO PAY</h3>
+                  </div>
+                  <strong data-purchase-qr-price></strong>
+                </div>
+                <div class="purchase-qr-frame">
+                  <img
+                    data-purchase-qr
+                    alt="Product-specific payment QR code"
+                    hidden
+                  />
+                  <div class="purchase-qr-placeholder" data-qr-placeholder>
+                    <i data-lucide="qr-code" aria-hidden="true"></i
+                    ><strong>QR CODE COMING SOON</strong
+                    ><span>Product-specific QR image will appear here.</span>
+                  </div>
+                </div>
+                <p>
+                  Scan this QR code using any supported UPI payment application.
+                </p>
+                <div class="purchase-upi-row">
+                  <span><small>UPI ID</small><code data-upi-id></code></span
+                  ><button type="button" data-copy-upi>COPY UPI ID</button>
+                </div>
+              </section>
+              <section class="purchase-steps" aria-label="Purchase steps">
+                <article>
+                  <span>STEP 01</span>
+                  <div>
+                    <strong>SCAN &amp; PAY</strong>
+                    <p>
+                      Scan the product-specific QR code and complete your UPI
+                      payment.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <span>STEP 02</span>
+                  <div>
+                    <strong>SUBMIT PROOF</strong>
+                    <p>
+                      Create a ticket in our Discord and paste the copied order
+                      details.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <span>STEP 03</span>
+                  <div>
+                    <strong>RECEIVE YOUR PURCHASE</strong>
+                    <p>
+                      Our staff will verify your payment and deliver your
+                      purchased items in-game.
+                    </p>
+                  </div>
+                </article>
+              </section>
+            </div>
+            <div class="purchase-details-column">
+              <section class="purchase-delivery">
+                <span class="purchase-section-label">PLAYER DETAILS</span>
+                <h3>WHERE SHOULD WE DELIVER YOUR PURCHASE?</h3>
+                <label for="purchase-username">Minecraft Username</label
+                ><input
+                  id="purchase-username"
+                  name="username"
+                  type="text"
+                  required
+                  maxlength="32"
+                  autocomplete="off"
+                  placeholder="Enter your Minecraft username"
+                /><label for="purchase-edition">Minecraft Edition</label
+                ><select id="purchase-edition" name="edition" required>
+                  <option value="java">Java Edition</option>
+                  <option value="bedrock">Bedrock Edition</option>
+                </select>
+              </section>
+              <section
+                class="purchase-summary"
+                aria-labelledby="purchase-summary-title"
+              >
+                <div class="purchase-summary-heading">
+                  <div>
+                    <span class="purchase-section-label">ORDER SUMMARY</span>
+                    <h3 id="purchase-summary-title">
+                      Your details for Discord
+                    </h3>
+                  </div>
+                  <button type="button" data-copy-order>COPY ORDER ID</button>
+                </div>
+                <dl>
+                  <div>
+                    <dt>Product</dt>
+                    <dd data-summary-product></dd>
+                  </div>
+                  <div>
+                    <dt>Amount</dt>
+                    <dd data-summary-price></dd>
+                  </div>
+                  <div>
+                    <dt>Minecraft username</dt>
+                    <dd data-summary-username>Enter your username above</dd>
+                  </div>
+                  <div>
+                    <dt>Minecraft edition</dt>
+                    <dd data-summary-edition>Java Edition</dd>
+                  </div>
+                  <div>
+                    <dt>Order reference ID</dt>
+                    <dd data-summary-order></dd>
+                  </div>
+                </dl>
+                <p>
+                  Keep this summary open when you submit your payment proof.
+                </p>
+              </section>
+              <section class="purchase-discord">
+                <p>
+                  After payment, click below to open our Discord ticket channel.
+                  Create a ticket, paste the copied order details, and attach
+                  your payment screenshot:
+                </p>
+                <ol>
+                  <li>Product name</li>
+                  <li>Amount paid</li>
+                  <li>Minecraft username</li>
+                  <li>Minecraft edition</li>
+                  <li>Order reference ID</li>
+                </ol>
+                <button type="submit" class="purchase-discord-button">
+                  <i data-lucide="message-circle" aria-hidden="true"></i> CREATE
+                  TICKET ON DISCORD
+                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </button>
+                <p class="purchase-manual-note">
+                  Your purchase will be processed after our team manually
+                  verifies your payment.
+                </p>
+                <p
+                  class="purchase-open-status"
+                  data-discord-status
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </section>
+            </div>
+          </div>
+        </form>
+      </div>
+    </dialog>
 
-  <dialog class="armory-modal" aria-labelledby="preview-title" aria-describedby="preview-subtitle">
-    <div class="modal-frame"><header class="modal-bar"><div><span class="armory-kicker"><i data-lucide="package-check"></i> LOADOUT PREVIEW</span><h2 id="preview-title" data-preview-title>Ultimate Netherite Kit</h2><p id="preview-subtitle"><span data-preview-price>₹198</span><span> · FIXED INVENTORY</span></p></div><button class="modal-dismiss" type="button" aria-label="Close inventory preview" data-close-preview><i data-lucide="x"></i></button></header>
-      <div class="inventory-modal-grid" data-preview-inventory role="list" aria-label="Full kit contents"></div>
-      <footer class="modal-bottom"><span><span class="status-pip"></span> JAVA EDITION INVENTORY</span><span>ITEMS SHOWN AT ACTUAL QUANTITIES</span></footer>
-    </div>
-  </dialog>
-
-
-  <dialog class="rank-detail-dialog" aria-labelledby="rank-detail-title"><button type="button" class="rank-dialog-close" data-close-rank aria-label="Close rank details">×</button><div class="rank-detail-content" data-rank-detail-content></div></dialog>
-  <dialog class="rank-buy-dialog" aria-labelledby="rank-buy-title"><form class="rank-buy-form" data-rank-buy-form><button type="button" class="rank-dialog-close" data-close-buy aria-label="Close rank purchase form">×</button><span class="armory-kicker">OAKSMP / SECURE RANK ORDER</span><h2 id="rank-buy-title">Prepare your <em>rank.</em></h2><div class="rank-order-summary" data-rank-order-summary></div><label for="rank-edition">Minecraft edition</label><select id="rank-edition" name="edition" required><option value="java">Java Edition</option><option value="bedrock">Bedrock Edition</option></select><label for="rank-identity" data-identity-label>Java username</label><input id="rank-identity" name="identity" type="text" required maxlength="32" autocomplete="off" placeholder="Enter your Java username"><p class="identity-help" data-identity-help>Java usernames and Bedrock gamertags are handled as separate identities.</p><button class="rank-buy-submit" type="submit">Continue to checkout <span>↗</span></button><p class="checkout-state" data-checkout-state role="status">Checkout is coming soon. No payment will be taken.</p></form></dialog>
-
-  <footer class="footer"><div class="shell footer-row"><a class="footer-brand" href="index.html"><img src="assets/images/oaksmp-logo.webp" alt="OAKSMP"><span>Java Edition Survival SMP</span></a><span>© 2026 OAKSMP · Server information marked as placeholder until live integration.</span><nav class="footer-links"><a href="rules.html">Rules</a><a href="vote.html">Vote</a><a href="contact.html">Support</a><a class="footer-discord" href="https://discord.gg/8jEHHcKKaG" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/discord/5865F2" alt="">Discord</a></nav></div></footer>
-  <div class="toast" role="status" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/store.js" defer></script>
-</body>
+    <footer class="footer">
+      <div class="shell footer-row">
+        <a class="footer-brand" href="index.html"
+          ><img src="assets/images/oaksmp-logo.webp" alt="OAKSMP" /><span
+            >Java + Bedrock Survival SMP</span
+          ></a
+        ><span>© 2026 OAKSMP · Server IP: oaksmp.play-mc.fun</span>
+        <nav class="footer-links">
+          <a href="rules.html">Rules</a><a href="vote.html">Vote</a
+          ><a href="contact.html">Support</a
+          ><a
+            class="footer-discord"
+            href="https://discord.gg/8jEHHcKKaG"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img
+              src="https://cdn.simpleicons.org/discord/5865F2"
+              alt=""
+            />Discord</a
+          >
+        </nav>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+    <script src="js/main.js?v=10" defer></script>
+    <script src="js/animations.js?v=10" defer></script>
+    <script src="js/store-config.js?v=11" defer></script>
+    <script src="js/store.js?v=11" defer></script>
+  </body>
 </html>

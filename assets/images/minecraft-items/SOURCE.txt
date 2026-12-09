@@ -1,0 +1,3 @@
+Vanilla Minecraft Java Edition 1.21.11 item texture assets.
+Source mirror: https://github.com/InventivetalentDev/minecraft-assets/tree/1.21.11/assets/minecraft/textures/item
+Files are original 16x16 PNG item textures; no artwork edits or resampling applied.

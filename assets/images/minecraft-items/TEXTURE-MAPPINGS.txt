@@ -1,0 +1,8 @@
+Minecraft Java Edition 1.21.11 vanilla item textures.
+
+Source: https://github.com/InventivetalentDev/minecraft-assets/tree/1.21.11/assets/minecraft/textures
+- item/*.png: original 16x16 vanilla item sprites
+- misc/enchanted_glint_item.png: original 128x128 vanilla item enchantment glint texture
+
+Folders diamond/ and netherite/ contain unenchanted item sprites.
+Folders enchanted-diamond/, enchanted-netherite/, and enchanted-weapons/ contain distinct preview sprites composited at original 16x16 dimensions from the vanilla item sprite and vanilla item-glint texture. The website additionally animates the same official glint texture clipped to each sprite alpha.

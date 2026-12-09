@@ -1,0 +1,582 @@
+/* ============================================================
+   OAKSMP motion layer
+   Loaded after the page styles so it can enrich, not replace,
+   the existing visual system. Everything here is decorative and
+   is switched off for visitors who prefer reduced motion.
+   ============================================================ */
+
+/* --- Scroll-linked header, progress bar --------------------- */
+.site-header {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+.site-header.is-scrolled {
+  background: linear-gradient(180deg, #050a07f5, #050a07dc);
+  box-shadow: 0 14px 44px #0006;
+}
+.site-header.is-hidden {
+  transform: translateY(-105%);
+}
+.scroll-progress {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto;
+  height: 2px;
+  pointer-events: none;
+  background: #ffffff0a;
+}
+.scroll-progress > span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--emerald), var(--lime));
+  box-shadow: 0 0 16px #39ff88aa;
+  transition: transform 0.12s linear;
+}
+
+/* --- Navigation underline sweep ----------------------------- */
+.nav-links > a:not(.nav-cta):not(.discord-nav-link) {
+  position: relative;
+}
+.nav-links > a:not(.nav-cta):not(.discord-nav-link)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 1px;
+  background: var(--emerald);
+  box-shadow: 0 0 9px #39ff8888;
+  transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-links > a:not(.nav-cta):not(.discord-nav-link):hover::after,
+.nav-links > a[aria-current="page"]:not(.nav-cta)::after {
+  right: 0;
+}
+
+/* --- Buttons: sheen + click ripple -------------------------- */
+.btn,
+.nav-cta,
+.buy-kit-button,
+.preview-kit-button,
+.purchase-discord-button {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after,
+.nav-cta::after,
+.buy-kit-button::after,
+.preview-kit-button::after,
+.purchase-discord-button::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -70%;
+  width: 42%;
+  transform: translateX(0) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, #ffffff45, transparent);
+  pointer-events: none;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:hover::after,
+.nav-cta:hover::after,
+.buy-kit-button:hover::after,
+.preview-kit-button:hover::after,
+.purchase-discord-button:hover::after {
+  transform: translateX(440%) skewX(-18deg);
+}
+.btn-ripple {
+  position: absolute;
+  z-index: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #ffffff5c;
+  pointer-events: none;
+  animation: btn-ripple 0.62s ease-out forwards;
+}
+.is-magnetic {
+  transition-property: box-shadow, background, border-color;
+}
+@keyframes btn-ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(26);
+    opacity: 0;
+  }
+}
+
+/* --- Hero: masked line reveal + living atmosphere ----------- */
+.hero h1 > .hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.hero h1 > .hero-line > span {
+  display: block;
+  color: var(--emerald);
+}
+.hero h1 > .hero-line:first-child > span {
+  color: var(--paper);
+}
+.hero h1 > .hero-line:last-child > span {
+  animation: accent-glow 7s ease-in-out infinite;
+}
+@keyframes accent-glow {
+  50% {
+    text-shadow: 0 9px 55px #020604aa, 0 0 42px #39ff8866;
+  }
+}
+.hero:after {
+  transform-origin: 72% 32%;
+  animation: hero-aura 14s ease-in-out infinite alternate;
+}
+@keyframes hero-aura {
+  from {
+    opacity: 0.08;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.17;
+    transform: scale(1.12);
+  }
+}
+.hero-tag::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.92em;
+  margin-left: 0.42em;
+  vertical-align: -0.08em;
+  background: var(--emerald);
+  box-shadow: 0 0 12px #39ff88;
+  animation: caret-blink 1.1s steps(1, end) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.hero-status-dot {
+  position: relative;
+}
+.hero-status-dot.is-online::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid #39ff88aa;
+  animation: status-ping 2.4s ease-out infinite;
+}
+@keyframes status-ping {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+.stat-icon {
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.world-stat:hover .stat-icon {
+  transform: rotate(-4deg) scale(1.06);
+  box-shadow: 0 0 18px #39ff8826;
+}
+
+/* --- Section titles: gentle accent glow --------------------- */
+.title em {
+  animation: title-glow 7s ease-in-out infinite;
+}
+@keyframes title-glow {
+  50% {
+    text-shadow: 0 0 34px #a3e6353d;
+  }
+}
+
+/* --- Ambient drifting glow orbs ----------------------------- */
+.about-section::after,
+.features-section::after,
+.owners-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(560px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #39ff8814, transparent 68%);
+  pointer-events: none;
+  animation: orb-drift 16s ease-in-out infinite alternate;
+}
+.about-section::after {
+  right: -140px;
+  top: 18%;
+}
+.features-section::after {
+  left: -180px;
+  top: 28%;
+  animation-delay: -7s;
+}
+.owners-section::after {
+  right: 6%;
+  bottom: -200px;
+  animation-delay: -3s;
+}
+.about-section > .shell,
+.features-section > .shell,
+.owners-section > .shell {
+  position: relative;
+  z-index: 1;
+}
+@keyframes orb-drift {
+  to {
+    transform: translate3d(30px, -24px, 0) scale(1.12);
+  }
+}
+.store-section:before {
+  animation: bg-breathe 16s ease-in-out infinite alternate;
+}
+@keyframes bg-breathe {
+  to {
+    opacity: 0.16;
+  }
+}
+
+/* --- Cards: light sweep, 3D tilt, living icons -------------- */
+.feature-card::after,
+.product::after,
+.rank-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    #ffffff12 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feature-card:hover::after,
+.product:hover::after,
+.rank-card:hover::after {
+  transform: translateX(130%);
+}
+.feature-icon,
+.rank-icon,
+.rank-poster,
+.owner-avatar,
+.owner-card .crown {
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s ease,
+    filter 0.42s ease;
+}
+.feature-card:hover .feature-icon {
+  transform: rotate(-8deg) scale(1.1);
+  box-shadow: 0 0 30px #a3e63533;
+}
+.feature-card:hover .feature-index {
+  color: var(--emerald);
+}
+.feature-index {
+  transition: color 0.3s ease;
+}
+.rank-card,
+.owner-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform-style: preserve-3d;
+}
+.rank-card:hover {
+  transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x))
+    translateY(-6px);
+}
+.owner-card:hover {
+  transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x))
+    translateY(-6px);
+}
+.rank-card:hover .rank-icon {
+  transform: rotate(45deg) scale(1.08);
+}
+.rank-card:hover .rank-poster {
+  transform: scale(1.025);
+  box-shadow: 0 0 32px
+    color-mix(in srgb, var(--rank-color), transparent 82%);
+}
+.owner-card .crown {
+  animation: crown-float 4.5s ease-in-out infinite;
+}
+.owner-card:hover .crown {
+  animation-play-state: paused;
+  transform: translate(-50%, -6px) scale(1.12);
+}
+@keyframes crown-float {
+  50% {
+    transform: translate(-50%, -4px);
+  }
+}
+.owner-card:hover .owner-avatar {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow:
+    0 0 0 1px #c1d4c2,
+    0 12px 26px #0008;
+}
+
+/* --- Discord mark float ------------------------------------- */
+.discord-mark {
+  animation: float-soft 6s ease-in-out infinite;
+}
+@keyframes float-soft {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* --- Scrolling capability ticker ---------------------------- */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid #ffffff14;
+  background: linear-gradient(90deg, #0a130d, #0e1a11 50%, #0a130d);
+}
+.ticker::before,
+.ticker::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: min(140px, 16vw);
+  pointer-events: none;
+}
+.ticker::before {
+  left: 0;
+  background: linear-gradient(90deg, #0a130d, transparent);
+}
+.ticker::after {
+  right: 0;
+  background: linear-gradient(270deg, #0a130d, transparent);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+  will-change: transform;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+.ticker-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.ticker-group span {
+  padding: 15px 26px;
+  color: #c6d5c8;
+  font: 700 clamp(20px, 2.6vw, 34px) var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-group b {
+  color: var(--emerald);
+  font-size: 12px;
+  text-shadow: 0 0 10px #39ff8877;
+}
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Reveal handoff: GSAP owns the transition when active --- */
+.gsap-reveal .reveal {
+  transition: none;
+}
+
+/* --- Reduced motion ----------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero:after,
+  .hero h1 > .hero-line:last-child > span,
+  .hero-tag::after,
+  .hero-status-dot.is-online::after,
+  .about-section::after,
+  .features-section::after,
+  .owners-section::after,
+  .store-section:before,
+  .owner-card .crown,
+  .discord-mark,
+  .title em,
+  .ticker-track {
+    animation: none !important;
+  }
+  .hero-tag::after {
+    display: none;
+  }
+  .feature-card::after,
+  .product::after,
+  .rank-card::after,
+  .btn::after,
+  .nav-cta::after,
+  .buy-kit-button::after,
+  .preview-kit-button::after,
+  .purchase-discord-button::after {
+    display: none;
+  }
+  .rank-card:hover,
+  .owner-card:hover {
+    transform: none;
+  }
+  .scroll-progress > span {
+    transition: none;
+  }
+}
+
+/* Refined motion overrides: preserve the site's styling, reduce movement. */
+.site-header {
+  transition: background 0.28s ease, box-shadow 0.28s ease;
+  will-change: auto;
+}
+.site-header.is-scrolled {
+  background: #050a07df;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 32px #0005;
+}
+.site-header .nav {
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header.is-scrolled .nav { height: 72px; }
+.site-header.is-scrolled .brand { height: 58px; }
+.site-header.is-hidden { transform: none; }
+
+.hero h1 > .hero-line:last-child > span,
+.title em,
+.hero-tag::after,
+.about-section::after,
+.features-section::after,
+.owners-section::after,
+.store-section::before,
+.owner-card .crown,
+.discord-mark {
+  animation: none;
+}
+.hero-tag::after,
+.about-section::after,
+.features-section::after,
+.owners-section::after { display: none; }
+.hero:after { animation-duration: 18s; }
+@keyframes hero-aura {
+  from { opacity: 0.09; transform: scale(1); }
+  to { opacity: 0.14; transform: scale(1.06); }
+}
+.hero-status-dot.is-online::after {
+  border-color: #39ff8870;
+  animation-name: status-ping-refined;
+}
+@keyframes status-ping-refined {
+  0% { transform: scale(0.8); opacity: 0.45; }
+  70%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+.hero-particles {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-particle {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: 2px;
+  height: 2px;
+  background: #72e69a;
+  opacity: 0;
+  box-shadow: 0 0 5px #39ff8844;
+  animation: particle-drift var(--duration) ease-in-out var(--delay) infinite;
+}
+@keyframes particle-drift {
+  20% { opacity: 0.22; }
+  70% { opacity: 0.12; }
+  to { transform: translate3d(var(--drift), -28px, 0); opacity: 0; }
+}
+
+.product::after,
+.rank-card::after {
+  transition-duration: 0.48s;
+}
+.feature-card::after { display: none; }
+.feature-card:hover { transform: translateY(-3px) !important; }
+.product:hover,
+.rank-card:hover,
+.owner-card:hover {
+  transform: perspective(900px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translateY(-3px);
+}
+.product,
+.rank-card,
+.owner-card {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.owner-card:hover .crown { transform: translate(-50%, -4px) scale(1.06); }
+
+.btn-ripple { animation-duration: 0.48s; }
+.pixel-particle {
+  position: absolute;
+  z-index: 1;
+  width: 4px;
+  height: 4px;
+  background: #d5ffb1;
+  pointer-events: none;
+  animation: pixel-burst 0.38s ease-out forwards;
+}
+@keyframes pixel-burst {
+  to { transform: translate(var(--dx), var(--dy)) scale(0.45); opacity: 0; }
+}
+.is-magnetic { transition-property: box-shadow, background, border-color; }
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after { animation-play-state: paused !important; }
+
+/* Reveal content is visible by default; JS opts into hiding only after setup. */
+.reveal { opacity: 1; transform: none; }
+.gsap-reveal .reveal:not(.is-visible) { opacity: 0; }
+.io-reveal .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.62s ease, transform 0.62s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+.reduced-motion .reveal { opacity: 1 !important; transform: none !important; }
+
+@media (max-width: 760px) {
+  .site-header.is-scrolled .nav { height: 64px; }
+  .site-header.is-scrolled .brand { height: 50px; }
+  .site-header.is-scrolled .nav-links { top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-particle, .pixel-particle { animation: none !important; display: none; }
+  .hero-particles, .hero:after { display: none; }
+  .hero-status-dot.is-online::after { animation: none !important; }
+  .product:hover, .rank-card:hover, .owner-card:hover, .feature-card:hover { transform: none !important; }
+}
