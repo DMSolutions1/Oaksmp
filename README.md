@@ -16,7 +16,7 @@ Open `index.html` in a browser or serve this directory with a static file server
 
 ## Before launch
 
-Replace `[SERVER_IP]`, `[CONTACT_EMAIL]`, invite and voting links. Live server state and all purchases require backend integration. Checkout buttons intentionally open details only; payment and delivery are not simulated.
+The configured Minecraft server address is `play.oaksmp.online`. Replace `[CONTACT_EMAIL]`, invite and voting links as needed. Live server state and all purchases require backend integration. Checkout buttons intentionally open details only; payment and delivery are not simulated.
 
 ## Live data adapter
 

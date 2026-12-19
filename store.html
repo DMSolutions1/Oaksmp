@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/store.css" />
     <link rel="stylesheet" href="css/motion.css?v=10" />
+    <link rel="stylesheet" href="css/crates.css?v=5" />
     <noscript
       ><style>
         .reveal {
@@ -533,6 +534,18 @@
         </p>
       </section>
 
+      <section class="crates-section" id="crates" aria-labelledby="crates-title">
+        <div class="crates-shell">
+          <header class="crates-heading">
+            <span class="armory-kicker">OAKSMP / EXCLUSIVE CRATES</span>
+            <h2 id="crates-title">UNLOCK YOUR <em>NEXT ADVENTURE.</em></h2>
+            <p>Discover exclusive rewards, powerful equipment, and rare treasures in OAKSMP crates.</p>
+            <p class="crate-probability">Each reward in every crate has a 10% chance of being received.</p>
+          </header>
+          <div class="crate-grid" data-crate-grid></div>
+        </div>
+      </section>
+
       <section
         class="premium-ranks"
         id="ranks"
@@ -544,7 +557,7 @@
             <h2 id="premium-ranks-title">CHOOSE YOUR <em>STATUS.</em></h2>
             <p>
               Go beyond survival. Unlock exclusive privileges, powerful loadouts
-              and build your legacy in the OAKSMP world.
+              and build your legacy in the OAKSMP world. Normal members can set up to 3 homes.
             </p>
           </div>
           <div class="rank-facts">
@@ -637,6 +650,10 @@
         ×
       </button>
       <div class="rank-detail-content" data-rank-detail-content></div>
+    </dialog>
+    <dialog class="crate-dialog" aria-labelledby="crate-detail-title" data-crate-dialog>
+      <button type="button" class="crate-dialog-close" data-close-crate aria-label="Close crate rewards">×</button>
+      <div data-crate-detail></div>
     </dialog>
     <dialog
       class="purchase-dialog"
@@ -841,7 +858,7 @@
           ><img src="assets/images/oaksmp-logo.webp" alt="OAKSMP" /><span
             >Java + Bedrock Survival SMP</span
           ></a
-        ><span>© 2026 OAKSMP · Server IP: oaksmp.play-mc.fun</span>
+        ><span>© 2026 OAKSMP · Server IP: play.oaksmp.online</span>
         <nav class="footer-links">
           <a href="rules.html">Rules</a><a href="vote.html">Vote</a
           ><a href="contact.html">Support</a
@@ -869,7 +886,8 @@
     ></script>
     <script src="js/main.js?v=10" defer></script>
     <script src="js/animations.js?v=10" defer></script>
-    <script src="js/store-config.js?v=11" defer></script>
-    <script src="js/store.js?v=11" defer></script>
+    <script src="js/store-config.js?v=12" defer></script>
+    <script src="js/store.js?v=13" defer></script>
+    <script src="js/crates.js?v=6" defer></script>
   </body>
 </html>

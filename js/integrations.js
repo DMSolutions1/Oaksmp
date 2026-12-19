@@ -3,7 +3,7 @@
  * Configure these values at startup or assign window.OAKSMP_CONFIG before this script runs.
  */
 window.OAKSMP_CONFIG = window.OAKSMP_CONFIG || {
-  serverStatusEndpoint: "https://api.mcsrvstat.us/3/oaksmp.play-mc.fun",
+  serverStatusEndpoint: "https://api.mcsrvstat.us/3/play.oaksmp.online",
 };
 const integrationConfig = window.OAKSMP_CONFIG;
 

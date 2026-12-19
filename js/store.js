@@ -664,6 +664,10 @@
 
   let purchaseOpener = null;
   let currentOrderReference = "";
+  const manualNote = purchaseDialog.querySelector(".purchase-manual-note");
+  const originalManualNote = manualNote.textContent;
+  const purchaseSubmit = purchaseForm.querySelector('[type="submit"]');
+  const copyUpiButton = purchaseForm.querySelector("[data-copy-upi]");
   function createOrderReference() {
     const year = new Date().getFullYear();
     try {
@@ -683,6 +687,12 @@
       purchaseEdition.value === "bedrock" ? "Bedrock Edition" : "Java Edition";
   }
   function showPurchase(product, opener = document.activeElement) {
+    const isCrate = product.category === "Crate";
+    manualNote.textContent = isCrate
+      ? "Your payment will be manually verified by the OAKSMP team. Your purchase is not confirmed until verification is complete."
+      : originalManualNote;
+    purchaseSubmit.disabled = isCrate;
+    copyUpiButton.disabled = isCrate;
     purchaseOpener = opener;
     currentOrderReference = createOrderReference();
     purchaseForm.reset();
@@ -712,10 +722,18 @@
     purchaseQr.onload = () => {
       purchaseQr.hidden = false;
       purchaseQrPlaceholder.hidden = true;
+      if (isCrate) {
+        purchaseSubmit.disabled = false;
+        copyUpiButton.disabled = false;
+      }
     };
     purchaseQr.onerror = () => {
       purchaseQr.hidden = true;
       purchaseQrPlaceholder.hidden = false;
+      if (isCrate) {
+        purchaseSubmit.disabled = true;
+        copyUpiButton.disabled = true;
+      }
     };
     if (qrPath) purchaseQr.src = qrPath;
     updatePurchaseSummary();
@@ -730,6 +748,32 @@
       );
     purchaseUsername.focus();
   }
+
+  // Crates use the same checkout with a dedicated QR and configured price.
+  const crateIds = new Set(["epic-crate", "legendary-crate", "oak-crate"]);
+  function hasCrateQr(id) {
+    const path = storeConfig.qrByProduct?.[id];
+    if (!crateIds.has(id) || !path || Object.values(storeConfig.qrByProduct).filter((value) => value === path).length !== 1)
+      return Promise.resolve(false);
+    return new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve(true);
+      image.onerror = () => resolve(false);
+      image.src = path;
+    });
+  }
+  function validCratePrice(price) {
+    return typeof price === "number" && Number.isFinite(price) && price > 0;
+  }
+  window.OAKSMP_CRATE_CHECKOUT = Object.freeze({
+    hasQr: hasCrateQr,
+    validPrice: validCratePrice,
+    async open(product, opener) {
+      if (!validCratePrice(product.price) || !(await hasCrateQr(product.id))) return false;
+      showPurchase({ ...product, category: "Crate" }, opener);
+      return true;
+    },
+  });
   async function copyPurchaseText(value) {
     try {
       await navigator.clipboard.writeText(value);
@@ -796,6 +840,7 @@
     });
   purchaseForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (purchaseSubmit.disabled) return;
     if (!purchaseUsername.value.trim()) {
       purchaseUsername.setCustomValidity("Enter your Minecraft username.");
       purchaseUsername.reportValidity();
@@ -836,6 +881,7 @@
       interval: "Every 4 days",
       money: "₹250K",
       blocks: "10K",
+      homes: 5,
       shards: "1.00×–1.50×",
       color: "#45d9e8",
       art: "assets/images/ranks/phantom-rank.png",
@@ -867,6 +913,7 @@
       interval: "Every 6 days",
       money: "₹500K",
       blocks: "20K",
+      homes: 8,
       shards: "1.00×–2.00×",
       color: "#ffc83d",
       art: "assets/images/ranks/guardian-rank.png",
@@ -901,6 +948,7 @@
       interval: "Every 8 days",
       money: "₹1M",
       blocks: "50K",
+      homes: 12,
       shards: "1.00×–3.00×",
       color: "#b66aff",
       art: "assets/images/ranks/overlord-rank-mace.png",
@@ -936,7 +984,7 @@
     rankGrid.innerHTML = rankOffers
       .map(
         (rank) =>
-          `<article class="premium-rank-card" data-rank="${rank.id}" style="--rank-color:${rank.color}"><img class="premium-rank-art" src="${rank.art}" alt="${rank.name} rank promotional artwork" loading="lazy" decoding="async"><div class="premium-rank-topline"><span>RANK ${rank.number}</span><span>OAKSMP / CROSSPLAY</span></div><h3>${rank.name}</h3><span class="rank-prefix">${rank.prefix} YourName</span><ul class="premium-rank-perks">${rank.perks.map((perk) => `<li>${perk}</li>`).join("")}</ul><div class="premium-rank-price">${rank.price}</div><div class="premium-rank-actions"><button type="button" data-open-rank-details="${rank.id}">View details</button><button class="rank-buy-button" type="button" data-open-rank-buy="${rank.id}">BUY NOW</button></div></article>`,
+          `<article class="premium-rank-card" data-rank="${rank.id}" style="--rank-color:${rank.color}"><img class="premium-rank-art" src="${rank.art}" alt="${rank.name} rank promotional artwork" loading="lazy" decoding="async"><div class="premium-rank-topline"><span>RANK ${rank.number}</span><span>OAKSMP / CROSSPLAY</span></div><h3>${rank.name}</h3><span class="rank-prefix">${rank.prefix} YourName</span><ul class="premium-rank-perks">${rank.perks.map((perk) => `<li>${perk}</li>`).join("")}<li>Set up to ${rank.homes} homes</li></ul><div class="premium-rank-price">${rank.price}</div><div class="premium-rank-actions"><button type="button" data-open-rank-details="${rank.id}">View details</button><button class="rank-buy-button" type="button" data-open-rank-buy="${rank.id}">BUY NOW</button></div></article>`,
       )
       .join("");
     comparisonBody.innerHTML = [
@@ -944,6 +992,7 @@
       ["Kit reward interval", ...rankOffers.map((r) => r.interval)],
       ["In-game money", ...rankOffers.map((r) => r.money)],
       ["Claimed blocks", ...rankOffers.map((r) => r.blocks)],
+      ["Set homes (normal members: 3)", ...rankOffers.map((r) => r.homes)],
       ["Shard claim speed", ...rankOffers.map((r) => r.shards)],
       ["Username prefix", ...rankOffers.map((r) => r.prefix)],
     ]
@@ -971,7 +1020,7 @@
         const content = rankDetailsDialog.querySelector(
           "[data-rank-detail-content]",
         );
-        content.innerHTML = `<img class="rank-detail-art" src="${rank.art}" alt="${rank.name} rank promotional artwork"><section class="rank-detail-info" data-rank="${rank.id}"><span class="armory-kicker">RANK ${rank.number} / PREMIUM PRIVILEGES</span><h2 id="rank-detail-title">${rank.name}</h2><span class="rank-detail-prefix">${rank.prefix} YourName</span><ul class="rank-detail-benefits">${rank.perks.map((perk) => `<li>${perk}</li>`).join("")}</ul><div class="rank-kit-block"><h3>Included kit · ${rank.interval}</h3><div class="rank-kit-preview"><img src="${rank.kitArt}" alt="${rank.kit} artwork"><div><h4>${rank.kit}</h4><ul>${rank.items.map((item) => `<li>${item}</li>`).join("")}</ul></div></div></div><div class="rank-detail-footer"><strong>${rank.price} · ONE-TIME</strong><button type="button" data-detail-buy="${rank.id}">BUY NOW ↗</button></div></section>`;
+        content.innerHTML = `<img class="rank-detail-art" src="${rank.art}" alt="${rank.name} rank promotional artwork"><section class="rank-detail-info" data-rank="${rank.id}"><span class="armory-kicker">RANK ${rank.number} / PREMIUM PRIVILEGES</span><h2 id="rank-detail-title">${rank.name}</h2><span class="rank-detail-prefix">${rank.prefix} YourName</span><ul class="rank-detail-benefits">${rank.perks.map((perk) => `<li>${perk}</li>`).join("")}<li>Set up to ${rank.homes} homes</li></ul><div class="rank-kit-block"><h3>Included kit · ${rank.interval}</h3><div class="rank-kit-preview"><img src="${rank.kitArt}" alt="${rank.kit} artwork"><div><h4>${rank.kit}</h4><ul>${rank.items.map((item) => `<li>${item}</li>`).join("")}</ul></div></div></div><div class="rank-detail-footer"><strong>${rank.price} · ONE-TIME</strong><button type="button" data-detail-buy="${rank.id}">BUY NOW ↗</button></div></section>`;
         content
           .querySelector("[data-detail-buy]")
           .addEventListener("click", () => openRankPurchase(rank));
